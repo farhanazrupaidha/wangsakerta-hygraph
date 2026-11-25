@@ -55,7 +55,7 @@ return (
                     component="img"
                     height="240"
                     image="/images/Wangsakerta - 11.jpg"
-                    alt="Upaya mengatasi limbah kerang di Cirebon"
+                    alt="Upaya mengatasi limbah kerang di Cirebon melalui pengolahan menjadi kerajinan tangan dan pupuk organik"
                 />
                 </Card>
             </Item>
