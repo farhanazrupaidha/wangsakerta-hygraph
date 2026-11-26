@@ -15,7 +15,7 @@ const Intro = dynamic(() => import('components/intro'), {
 });
 const HeroPost = dynamic(() => import('components/hero-post'));
 
-const endpoint = process.env.GRAPHCMS_PROJECT_API;
+const endpoint = process.env.NEXT_PUBLIC_GRAPHCMS_PROJECT_API;
 
 import Box from '@mui/material/Box';
 import Button from "@mui/material/Button";
@@ -69,8 +69,8 @@ export default function Index({ posts, preview }) {
                                 }
                           }
 				 postsConnection {
-					pageInfo {
-					  pageSize
+					aggregate {
+					  count
 					}
 				 }
 			}
@@ -78,7 +78,7 @@ export default function Index({ posts, preview }) {
 			);
 
 			setBlogPosts(posts);
-			setTotalPosts(postsConnection.pageInfo.pageSize);
+			setTotalPosts(postsConnection.aggregate.count);
 		};
 
 		fetchBlogPosts();
