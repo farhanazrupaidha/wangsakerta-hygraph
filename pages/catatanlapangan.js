@@ -15,7 +15,13 @@ const Intro = dynamic(() => import('components/intro'), {
 });
 const HeroPost = dynamic(() => import('components/hero-post'));
 
-const endpoint = process.env.NEXT_PUBLIC_GRAPHCMS_PROJECT_API;
+const endpoint = process.env.NEXT_PUBLIC_GRAPHCMS_PROJECT_API
+
+if (!endpoint) {
+  throw new Error(
+    'Missing GRAPHCMS_PROJECT_API in environment variables'
+  )
+}
 
 import Box from '@mui/material/Box';
 import Button from "@mui/material/Button";
